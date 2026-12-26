@@ -1,0 +1,42 @@
+/* Shared base: it sits in a layer so that any section can override it. */
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 8px 30px;
+    border-radius: 999px;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: center;
+    transition:
+      transform 0.2s var(--ease-out-strong),
+      background-color 0.2s var(--ease-out-strong);
+  }
+
+  .button:active {
+    transform: scale(0.97);
+  }
+
+  .arterial {
+    background: var(--color-arterial);
+    color: var(--color-bone);
+  }
+
+  .bone {
+    background: var(--color-bone);
+    color: var(--color-wine);
+  }
+
+  @media (hover: hover) {
+    .arterial:hover {
+      background: var(--color-arterial-deep);
+    }
+
+    .bone:hover {
+      background: var(--color-petal);
+    }
+  }
+}

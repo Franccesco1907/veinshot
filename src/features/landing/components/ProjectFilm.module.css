@@ -1,0 +1,35 @@
+.film {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.toggle {
+  position: absolute;
+  /* In the round end of the window, clear of the film. */
+  top: calc(50% - 22px);
+  right: clamp(8px, 4%, 32px);
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-bone);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out-strong);
+}
+
+.toggle:active {
+  transform: scale(0.94);
+}
+
+.toggle:focus-visible {
+  outline-color: var(--color-bone);
+}
+
+.toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}

@@ -1,0 +1,139 @@
+.section {
+  --column-gap: clamp(96px, 11vw, 176px);
+  position: relative;
+  padding-block: clamp(84px, 9vw, 140px) clamp(200px, 17vw, 260px);
+  background: var(--color-ink);
+}
+
+.intro,
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--column-gap) minmax(0, 1fr);
+}
+
+.intro {
+  position: relative;
+  z-index: 2;
+  align-items: end;
+  margin-bottom: clamp(36px, 4.4vw, 76px);
+}
+
+.headline {
+  padding-top: 0.06em;
+  font-size: min(10.6vw, 168px);
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.lead {
+  grid-column: 3;
+  max-width: 15em;
+  padding-bottom: 0.5vw;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.item {
+  position: relative;
+  align-items: center;
+  padding-block: clamp(30px, 3.6vw, 58px);
+}
+
+.text,
+.visual {
+  position: relative;
+  z-index: 2;
+  grid-row: 1;
+}
+
+.visual {
+  display: flex;
+  grid-column: 3;
+}
+
+.item[data-mirrored] .text {
+  grid-column: 3;
+}
+
+.item[data-mirrored] .visual {
+  grid-column: 1;
+  justify-content: flex-end;
+}
+
+.pain {
+  font-size: min(5.4vw, 86px);
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.offer {
+  margin-top: 22px;
+  color: var(--color-petal);
+  font-size: clamp(24px, 2.1vw, 30px);
+  font-weight: 600;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.description {
+  max-width: 26em;
+  margin-top: 10px;
+  font-size: 20px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.capsule {
+  width: min(100%, 520px);
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding-block: 84px 70px;
+  }
+
+  .intro,
+  .item {
+    display: block;
+  }
+
+  .intro {
+    margin-bottom: 30px;
+  }
+
+  .headline {
+    font-size: min(21vw, 150px);
+  }
+
+  .lead {
+    margin-top: 22px;
+    font-size: 20px;
+  }
+
+  .item {
+    padding-block: 34px 40px;
+  }
+
+  .visual,
+  .item[data-mirrored] .visual {
+    justify-content: flex-start;
+    margin-top: 50px;
+  }
+
+  .capsule {
+    width: min(100%, 460px);
+  }
+
+  .pain {
+    font-size: min(12.6vw, 84px);
+  }
+
+  .offer {
+    font-size: 25px;
+  }
+
+  .description {
+    font-size: 19px;
+  }
+}

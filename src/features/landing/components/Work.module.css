@@ -1,0 +1,252 @@
+.section {
+  position: relative;
+  background: var(--color-wine);
+}
+
+.intro {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 400px);
+  gap: 20px var(--gutter);
+  align-items: end;
+  justify-content: space-between;
+  padding-top: clamp(60px, 5.6vw, 92px);
+}
+
+.headline {
+  padding-top: 0.08em;
+  font-size: min(15vw, 230px);
+}
+
+.lead {
+  padding-bottom: 0.6vw;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+.stack {
+  position: relative;
+  margin-top: clamp(40px, 5vw, 84px);
+}
+
+.band {
+  --surface: var(--color-wine);
+  --on-surface: var(--color-bone);
+  --focus: var(--on-surface);
+  --frame: var(--color-bone);
+  --padding: clamp(40px, 6svh, 72px);
+  --bend: 72px;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: center;
+  min-height: 100svh;
+  padding-block: var(--padding);
+  border-radius: clamp(36px, 5vw, 72px) clamp(36px, 5vw, 72px) 0 0;
+  background: var(--surface);
+  color: var(--on-surface);
+}
+
+/* The branch that feeds the window. The bands stick, so the vein cannot draw it. */
+.band:not([data-project="yours"])::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - var(--bend));
+  left: calc(var(--lane-left) - 4px);
+  right: 30%;
+  height: calc(var(--bend) + 5px);
+  border: solid var(--color-arterial);
+  border-width: 0 0 10px 10px;
+  border-bottom-left-radius: var(--bend);
+}
+
+/* Colours that belong to each product, not to Veinshot. */
+.band[data-project="tcaps"] {
+  --surface: #ecdfd7;
+  --on-surface: var(--color-ink);
+}
+
+.band[data-project="chatbot"] {
+  --surface: #473a7d;
+  --frame: #5bd0a8;
+}
+
+.band[data-project="visa"] {
+  --surface: #162e51;
+}
+
+.band[data-project="novaris"] {
+  --surface: var(--color-petal);
+  --on-surface: var(--color-wine);
+}
+
+.band[data-project="ruvia"] {
+  --surface: #184e3a;
+}
+
+.band[data-project="yours"] {
+  --surface: var(--color-arterial);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3svh, 34px);
+  align-self: stretch;
+  justify-content: space-between;
+}
+
+.name {
+  /* A capital of the display face is about 0.42em wide. */
+  --column: calc((100vw - var(--gutter-left) - var(--gutter-right)) * 0.42);
+  --fit: calc(var(--column) / (var(--longest-word) * 0.42));
+  padding-top: 0.06em;
+  font-size: min(10.4vw, 20svh, var(--fit));
+  text-wrap: balance;
+}
+
+.description {
+  max-width: 23em;
+  font-size: clamp(20px, 1.7vw, 25px);
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+.stage {
+  margin-top: 16px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+a.stage {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+@media (hover: hover) {
+  a.stage:hover {
+    text-decoration-thickness: 4px;
+  }
+}
+
+.window {
+  position: relative;
+  z-index: 1;
+  justify-self: end;
+  width: 100%;
+  /* Never taller than the band, which the next one covers. */
+  max-width: calc((100svh - 2 * var(--padding)) * 2);
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.band[data-project="chatbot"] .window {
+  border: 6px solid var(--frame);
+}
+
+.band[data-project="yours"] .window {
+  display: grid;
+  place-items: center;
+  border: 6px dashed var(--frame);
+}
+
+.plus {
+  position: relative;
+  width: 16%;
+  aspect-ratio: 1;
+}
+
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  inset: 43.5% 0;
+  border-radius: 99px;
+  background: var(--frame);
+}
+
+.plus::after {
+  transform: rotate(90deg);
+}
+
+.action {
+  margin-top: 22px;
+}
+
+/* The end of the last band. */
+.note {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 56px;
+  background: var(--color-arterial);
+  font-size: 17px;
+}
+
+.note p {
+  max-width: 62ch;
+}
+
+@media (max-width: 900px) {
+  .intro,
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .headline {
+    font-size: min(27vw, calc(185vw / var(--longest-word)));
+  }
+
+  /* Name above, window in the middle, description below. */
+  .band {
+    --bend: 36px;
+    grid-template-rows: 1fr auto 1fr;
+    gap: 22px;
+  }
+
+  .text {
+    display: contents;
+  }
+
+  .about {
+    grid-row: 3;
+    align-self: end;
+  }
+
+  .name {
+    grid-row: 1;
+    align-self: start;
+    --column: calc(100vw - var(--gutter-left) - var(--gutter-right));
+    font-size: min(22vw, 15svh, 150px, var(--fit));
+  }
+
+  .description {
+    font-size: 20px;
+  }
+
+  .window {
+    grid-row: 2;
+    justify-self: start;
+    max-width: 620px;
+  }
+}
+
+/* Too short to hold a project: the bands scroll one after another. */
+@media (max-height: 619px) {
+  .band {
+    position: relative;
+    min-height: 0;
+  }
+}

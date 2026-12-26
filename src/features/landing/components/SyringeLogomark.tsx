@@ -1,70 +1,41 @@
 import { useId } from "react";
 
-export function SyringeLogomark({
-  className,
-  ariaLabel = "Veinshot: the wordmark inside a syringe barrel",
-}: {
-  className?: string;
-  ariaLabel?: string;
-}) {
-  const barrelClipId = useId();
+/**
+ * The Veinshot logo. It is drawn here and in `src/app/icon.svg` only, so a new
+ * logo replaces these two files. The vein leaves from its right end.
+ */
+export function SyringeLogomark({ className }: { className?: string }) {
+  const barrelId = useId();
+  const barrel = { x: 26, y: 22, width: 132, height: 36, rx: 6 };
 
   return (
-    <svg viewBox="0 0 196 80" className={className} role="img" aria-label={ariaLabel}>
-      <defs>
-        <clipPath id={barrelClipId}>
-          <rect x="26" y="22" width="132" height="36" rx="6" />
-        </clipPath>
-      </defs>
-      {/* dose + ink blocks, clipped to the barrel's rounded corners */}
-      <g clipPath={`url(#${barrelClipId})`}>
-        <rect x="26" y="22" width="66" height="36" className="logomark-dose fill-arterial" />
-        <rect x="92" y="22" width="66" height="36" className="fill-stage" />
+    <svg viewBox="10 18 174 44" className={className} aria-hidden="true" focusable="false">
+      <clipPath id={barrelId}>
+        <rect {...barrel} />
+      </clipPath>
+      <g clipPath={`url(#${barrelId})`}>
+        <rect x="26" y="22" width="66" height="36" className="fill-arterial" />
+        <rect x="92" y="22" width="66" height="36" className="fill-ink" />
       </g>
-      {/* barrel */}
-      <rect
-        x="26"
-        y="22"
-        width="132"
-        height="36"
-        rx="6"
-        fill="none"
-        className="stroke-foreground"
-        strokeWidth="3"
-      />
-      {/* plunger */}
-      <g className="logomark-plunger">
-        <line x1="13" y1="30" x2="13" y2="50" className="stroke-foreground" strokeWidth="3" strokeLinecap="round" />
-        <line x1="13" y1="40" x2="26" y2="40" className="stroke-foreground" strokeWidth="3" strokeLinecap="round" />
+      <g className="stroke-current" fill="none" strokeWidth="3" strokeLinecap="round">
+        <rect {...barrel} />
+        <path d="M13 30V50M13 40H26M158 40H180" />
       </g>
-      {/* needle */}
-      <line x1="158" y1="40" x2="180" y2="40" className="stroke-foreground" strokeWidth="3" strokeLinecap="round" />
-      {/* y=40 seats the lowercase x-height on the barrel's optical center; the
-          mathematical center (y=41) reads bottom-heavy. */}
-      <text
-        x="59"
-        y="40"
+      <g
+        className="fill-bone font-sans"
+        fontWeight="800"
+        fontSize="22"
+        letterSpacing="-0.5"
         textAnchor="middle"
         dominantBaseline="central"
-        fontSize="22"
-        fontWeight="800"
-        letterSpacing="-0.5"
-        className="fill-white font-sans"
       >
-        vein
-      </text>
-      <text
-        x="125"
-        y="40"
-        textAnchor="middle"
-        dominantBaseline="central"
-        fontSize="22"
-        fontWeight="800"
-        letterSpacing="-0.5"
-        className="fill-white font-sans"
-      >
-        shot
-      </text>
+        <text x="59" y="40">
+          vein
+        </text>
+        <text x="125" y="40">
+          shot
+        </text>
+      </g>
     </svg>
   );
 }

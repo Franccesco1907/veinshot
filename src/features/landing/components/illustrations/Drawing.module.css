@@ -1,0 +1,135 @@
+.drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wine {
+  fill: var(--color-wine);
+}
+
+.arterial {
+  fill: var(--color-arterial);
+}
+
+.petal {
+  fill: var(--color-petal);
+}
+
+.bone {
+  fill: var(--color-bone);
+}
+
+.line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Lines use pathLength="1", so one dash covers them whole. */
+.draw {
+  stroke-dasharray: 1;
+}
+
+.growUp {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.growRight {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+}
+
+.pop {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.ride {
+  offset-rotate: 0deg;
+  offset-distance: 52%;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  :global([data-play]) .growUp {
+    animation: growUp 0.55s var(--ease-out-strong) both;
+    animation-delay: calc(var(--open-delay, 0s) + 0.15s + var(--step, 0) * 0.08s);
+  }
+
+  :global([data-play]) .growRight {
+    animation: growRight 0.5s var(--ease-out-strong) both;
+    animation-delay: calc(var(--open-delay, 0s) + 0.15s + var(--step, 0) * 0.06s);
+  }
+
+  :global([data-play]) .pop {
+    animation: pop 0.4s var(--ease-out-strong) both;
+    animation-delay: calc(var(--open-delay, 0s) + 0.2s + var(--step, 0) * 0.1s);
+  }
+
+  :global([data-play]) .draw {
+    animation: draw 0.6s var(--ease-out-strong) both;
+    animation-delay: calc(var(--open-delay, 0s) + 0.2s + var(--step, 0) * 0.12s);
+  }
+
+  :global([data-play]) .scan {
+    animation: scan 1.4s var(--ease-out-strong) both;
+    animation-delay: calc(var(--open-delay, 0s) + 0.25s);
+  }
+
+  :global([data-play]) .hop {
+    animation: hop 0.9s var(--ease-out-strong) 0.7s both;
+  }
+
+  :global([data-play]) .ride {
+    animation: ride 2.8s cubic-bezier(0.6, 0, 0.3, 1) 0.4s both;
+  }
+
+  /* Not seen yet: the drawing waits on its first frame. */
+  :global([data-play="false"]) .drawing * {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes growUp {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes growRight {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes scan {
+  from {
+    transform: translateX(var(--from-x));
+  }
+}
+
+@keyframes hop {
+  from {
+    transform: translateX(var(--from-x));
+  }
+}
+
+@keyframes ride {
+  from {
+    offset-distance: 0%;
+  }
+}
