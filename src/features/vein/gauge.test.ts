@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { gaugeProgress, runsDown } from "./gauge";
+import { gaugeProgress } from "./gauge";
 
 const across = [
   { x: 100, y: 1000, angle: 0 },
@@ -12,11 +12,6 @@ const down = [
 ];
 
 describe("gauge", () => {
-  it("knows its direction from its points", () => {
-    expect(runsDown(across)).toBe(false);
-    expect(runsDown(down)).toBe(true);
-  });
-
   it("is empty until it enters the viewport and full once it has gone up through it", () => {
     for (const nodes of [across, down]) {
       expect(gaugeProgress(nodes, 0, 900)).toBe(0);

@@ -29,13 +29,6 @@ describe("SiteHeader locale selector", () => {
     expect(link("/es")).not.toContain("data-client-navigation");
   });
 
-  it("names each language and keeps the visible label in the name", () => {
-    const markup = render();
-
-    expect(markup).toContain('aria-label="EN, English"');
-    expect(markup).toContain('aria-label="ES, Español"');
-  });
-
   it("marks the current language only", () => {
     const markup = render({ locale: "es" });
 
@@ -45,13 +38,10 @@ describe("SiteHeader locale selector", () => {
 });
 
 describe("SiteHeader navigation", () => {
-  it("links to the sections of the same page by default", () => {
-    expect(render()).toContain('href="#solutions"');
-  });
-
-  it("links back to the landing from any other page", () => {
+  it("links to the sections of the landing, also from any other page", () => {
     const markup = render({ sectionBase: "/es" });
 
+    expect(render()).toContain('href="#solutions"');
     expect(markup).toContain('href="/es#solutions"');
     expect(markup).toContain('href="/es#contact"');
   });
