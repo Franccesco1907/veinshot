@@ -72,6 +72,6 @@ The page looks the same in light and dark mode. The compact layout starts at 900
 
 ## Code conventions
 
-- Named imports only, no `import React`. No manual `useMemo` or `useCallback`.
+- Named imports only, no `import React`. React Compiler is off: use `useMemo` or `useCallback` only where a stable reference or an expensive computation needs it.
 - Comments, identifiers and docs in English.
 - Conventional commits. No AI attribution in commits.
