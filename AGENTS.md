@@ -6,7 +6,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # Veinshot — agency site
 
-Landing page of Veinshot, a software consultancy. Brand promise: straight to the vein. English at `/`, Spanish at `/es`.
+Landing page of Veinshot, a software consultancy. Brand promise: "Directo a la vena" in Spanish, "Straight to the point" in English, where "to the vein" sounds like injecting drugs. English at `/`, Spanish at `/es`.
 
 ## Stack
 

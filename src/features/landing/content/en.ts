@@ -6,7 +6,7 @@ export const en: LandingContent = {
     description:
       "Veinshot is a software consultancy. You bring us a problem and we deliver a working solution, at a fixed price agreed in writing.",
     ogImage: "/og-en.png",
-    ogAlt: "Veinshot, software consultancy. Straight to the vein.",
+    ogAlt: "Veinshot, software consultancy. Straight to the point.",
   },
   brand: {
     homeLabel: "Veinshot, home",
@@ -30,7 +30,7 @@ export const en: LandingContent = {
   },
   cta: { label: "Start a project", href: "#contact" },
   hero: {
-    headline: ["Straight", "to the", "vein."],
+    headline: ["Straight", "to the", "point."],
     lead: "Veinshot is a software consultancy. You bring us a problem and we deliver a working solution, at a fixed price agreed in writing.",
   },
   solutions: {
