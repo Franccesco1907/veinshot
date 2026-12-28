@@ -14,8 +14,7 @@ Open [localhost:3000](http://localhost:3000).
 ## Check it
 
 ```bash
-npx next typegen   # only on a clean clone
-npm run verify     # typecheck, lint, tests and build
+npm run verify   # typecheck, lint, tests and build
 ```
 
 ## Change it
