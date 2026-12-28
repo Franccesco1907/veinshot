@@ -2,169 +2,202 @@ import type { LandingContent } from "../types";
 
 export const es: LandingContent = {
   meta: {
-    title: "Veinshot — Una dosis. Sin relleno.",
+    title: "Veinshot | Consultora de software",
     description:
-      "Veinshot es un estudio de software que entrega soluciones directo a la vena: alcance preciso, ejecución senior, cero relleno.",
+      "Veinshot es una consultora de software. Nos traes un problema y te entregamos la solución funcionando, con precio fijo y por escrito.",
     ogImage: "/og-es.png",
-    ogAlt: "Veinshot — estudio de software. Una dosis. Sin relleno.",
+    ogAlt: "Veinshot, consultora de software. Directo a la vena.",
   },
   brand: {
-    contact: {
+    homeLabel: "Veinshot, inicio",
+    tagline: "Consultora de software, 100% remota, en español e inglés.",
+    email: {
       label: "hello@veinshot.com",
       href: "mailto:hello@veinshot.com",
     },
-    homeAriaLabel: "Inicio de Veinshot",
-    logoAriaLabel: "Veinshot: el nombre de la marca dentro del barril de una jeringa",
   },
+  nav: {
+    label: "Principal",
+    footerLabel: "Pie de página",
+    localeLabel: "Idioma",
+    skipLabel: "Saltar al contenido",
+    items: [
+      { label: "Soluciones", href: "#solutions" },
+      { label: "Proyectos", href: "#work" },
+      { label: "Proceso", href: "#process" },
+      { label: "Preguntas", href: "#questions" },
+    ],
+  },
+  cta: { label: "Cuéntanos tu proyecto", href: "#contact" },
   hero: {
-    eyebrow: "Estudio de software",
-    headline: {
-      lead: "Una dosis.",
-      accent: "Sin relleno.",
-    },
-    subline:
-      "Veinshot construye software que va directo a la vena: alcance preciso, ejecución senior y nada que no hayas pedido.",
-    cta: {
-      label: "Inicia tu proyecto",
-      href: "mailto:hello@veinshot.com",
-    },
-    veinAriaLabel:
-      "Una vena en forma de circuito lleva íconos de herramientas hacia un producto en wireframe, encendiéndolo sección por sección",
+    headline: ["Directo", "a la", "vena."],
+    lead: "Veinshot es una consultora de software. Nos traes un problema y te entregamos la solución funcionando, con precio fijo y por escrito.",
   },
-  services: {
-    eyebrow: "Servicios",
-    headline: {
-      lead: "Elige el",
-      accent: "tratamiento.",
-    },
-    subline:
-      "Cada proyecto se define como una receta: dosis clara, resultado claro y nada que no hayas pedido.",
+  solutions: {
+    headline: "¿Qué te duele?",
+    lead: "Cuatro problemas que resolvemos.",
     items: [
       {
-        tag: "Construcción completa",
-        title: "Ingeniería de producto",
+        id: "mvp",
+        pain: "Tengo la idea, falta construirla",
+        offer: "Un MVP en cuatro a seis semanas",
         description:
-          "Diseño y construcción de productos web de punta a punta, con el stack que el problema pida. Manos senior desde la arquitectura hasta el deploy — sin traspasos ni juniors aprendiendo a tu costa.",
+          "Un objetivo, un alcance cerrado y una fecha. Terminas con un producto que funciona.",
       },
       {
-        tag: "Sprint",
-        title: "MVP en semanas",
+        id: "product",
+        pain: "Necesito el producto completo",
+        offer: "Producto web de punta a punta",
         description:
-          "Una dosis de alcance fijo: tu idea convertida en un producto funcionando en cuatro a seis semanas. Un objetivo, una fecha, cero desvíos de alcance.",
+          "Diseñamos y construimos tu producto, desde la arquitectura hasta el despliegue, con el stack que el problema pida.",
       },
       {
-        tag: "Integración",
-        title: "IA que llega a producción",
+        id: "ai",
+        pain: "Mi equipo repite todo a mano",
+        offer: "IA dentro de tus procesos",
         description:
-          "Funcionalidades con LLMs conectadas a tu producto existente — agentes, retrieval, automatización. Ingeniería pragmática por encima del hype.",
+          "Conectamos modelos de lenguaje a lo que ya usas: agentes, búsqueda sobre tus datos y automatización.",
       },
       {
-        tag: "Diagnóstico",
-        title: "Auditoría y rescate de código",
+        id: "rescue",
+        pain: "Nadie se atreve a tocar el código",
+        offer: "Auditoría y rescate de código",
         description:
-          "Una lectura clínica de tu código: arquitectura, rendimiento, deuda técnica. Recibes el informe de laboratorio y un plan de tratamiento — y podemos operar.",
+          "Revisamos arquitectura, rendimiento y deuda técnica. Recibes un informe y un plan, y podemos ejecutarlo.",
       },
+    ],
+  },
+  work: {
+    headline: "Proyectos",
+    lead: "Productos propios y proyectos en equipo, cada uno con la etapa en la que está. El siguiente puede ser el tuyo.",
+    projects: [
+      {
+        id: "tcaps",
+        name: "Tcaps",
+        description: "Convierte fotos y mensajes en una página para regalar, con enlace y QR.",
+        stage: "Disponible en tcaps.app",
+        href: "https://tcaps.app/es",
+        mediaAlt:
+          "Un regalo hecho con Tcaps: un proyector ilumina una pantalla con fotos de una playa mientras corre la cinta",
+      },
+      {
+        id: "chatbot",
+        name: "Financial Chatbot",
+        description:
+          "Responde preguntas sobre empresas del NASDAQ y cita el informe anual en el que se basa.",
+        stage: "En desarrollo, proyecto de equipo en AnyoneAI",
+        mediaAlt:
+          "Ilustración: una respuesta del chatbot enlazada con la frase del informe anual que la respalda",
+      },
+      {
+        id: "visa",
+        name: "Citas de visa",
+        description:
+          "Vigila la agenda y adelanta tu cita cuando aparece una fecha que cumple tus condiciones.",
+        stage: "En desarrollo, servicio independiente",
+        mediaAlt: "Ilustración: una cita pasa de junio a abril",
+      },
+      {
+        id: "novaris",
+        name: "Novaris News",
+        description:
+          "Radio web con dos boletines de noticias al día, narrados por IA y con sus fuentes.",
+        stage: "En desarrollo",
+        mediaAlt: "Ilustración: dos boletines de audio, a las 8:00 y a las 18:00",
+      },
+      {
+        id: "ruvia",
+        name: "Ruvia",
+        description:
+          "Viajes en moto, con una app para el pasajero y otra para el conductor.",
+        stage: "Prototipo",
+        mediaAlt: "Ilustración: una moto recorre la ruta de un viaje en el mapa",
+      },
+    ],
+    yours: {
+      name: "El tuyo",
+      description: "Cuéntanos qué necesitas y te enviamos alcance, plazo y precio.",
+    },
+    note: "Los dibujos representan proyectos en desarrollo o en prototipo. Citas de visa es un servicio independiente, sin relación con el gobierno de EE. UU.",
+    film: { play: "Reproducir video", pause: "Pausar video" },
+    months: ["Abril", "Junio"],
+  },
+  agreement: {
+    figure: "100%",
+    claim: "del código es tuyo",
+    detail:
+      "Te quedas con el código y la documentación. Puedes seguir con nosotros, con tu equipo o con otro proveedor.",
+    terms: [
+      { headline: "1 precio", description: "Fijo y por escrito. Lo conoces antes de empezar." },
+      { headline: "Cada semana", description: "Software funcionando que puedes probar." },
+      { headline: "1 mes", description: "Soporte incluido después de la entrega." },
     ],
   },
   process: {
-    eyebrow: "Proceso",
-    headline: {
-      lead: "Del ingreso al",
-      accent: "alta.",
-    },
-    subline:
-      "Cuatro pasos, sin misterio. Sabes dónde estás parado en cada punto del tratamiento.",
+    headline: "Proceso",
     steps: [
       {
-        number: "01",
         name: "Ingreso",
         description:
-          "Describes el problema. Hacemos las preguntas incómodas desde el inicio — objetivos, restricciones, presupuesto — para que nada sorprenda después.",
+          "Nos cuentas el problema. Preguntamos por objetivos, restricciones y presupuesto antes de proponer nada.",
       },
       {
-        number: "02",
         name: "Receta",
         description:
-          "Recibes un alcance por escrito: qué construiremos, cuánto tarda y cuánto cuesta. Fijo, no difuso. Apruebas antes de que empiece nada.",
+          "Recibes un alcance por escrito: qué se construye, cuánto tarda y cuánto cuesta. Empezamos cuando lo apruebas.",
       },
       {
-        number: "03",
         name: "Tratamiento",
         description:
-          "Construimos en ciclos cortos con software funcionando cada semana. Ves avances que puedes usar, no reportes de estado.",
+          "Trabajamos en ciclos cortos. Cada semana tienes software funcionando que puedes probar.",
       },
       {
-        number: "04",
         name: "Alta",
-        description:
-          "Te llevas las llaves: código, documentación y una entrega limpia. Sin lock-in ni retainers forzados — y aquí estamos si nos necesitas de nuevo.",
+        description: "Recibes el código y la documentación. Ahí empieza tu mes de soporte.",
       },
     ],
   },
-  faq: {
-    eyebrow: "Preguntas",
-    headline: {
-      lead: "Respuestas",
-      accent: "directas.",
-    },
-    subline:
-      "Lo que un prospecto realmente quiere saber, respondido como te lo diríamos en una llamada.",
+  questions: {
+    headline: "Preguntas",
+    lead: "Franccesco Jaimes lidera Veinshot y dirige cada proyecto, desde la primera conversación hasta la entrega. Trabajamos 100% en remoto, en español e inglés.",
     items: [
       {
         question: "¿Cómo cotizan los proyectos?",
         answer:
-          "Precio fijo, atado a un alcance por escrito — conoces el costo antes de que empiece nada. No publicamos tarifas porque no hay dos tratamientos iguales: describe tu problema y recibirás un número, no un rango.",
+          "Con un precio fijo para un alcance por escrito. No publicamos tarifas porque el costo depende de lo que haya que construir. Primero hacemos unas preguntas y después recibes una sola cifra.",
       },
       {
         question: "¿Qué pasa si el alcance cambia a mitad del proyecto?",
         answer:
-          "La receta es fija: lo acordado es lo que entregamos, al precio acordado. Las ideas nuevas son bienvenidas — se definen y cotizan como adiciones, nunca se absorben como desvíos silenciosos. Esa disciplina es lo que mantiene honestas las fechas.",
+          "Lo acordado se entrega al precio acordado. Las ideas nuevas se definen y se cotizan aparte.",
       },
       {
         question: "¿Trabajan con equipos existentes?",
         answer:
-          "De las dos formas. Podemos hacernos cargo de la construcción completa, o sumar manos senior a tu equipo — tu repositorio, tu proceso, nuestra ejecución.",
+          "Sí. Podemos hacernos cargo de todo o sumarnos a tu equipo, en tu repositorio y con tu proceso.",
       },
       {
         question: "¿Qué pasa después de la entrega?",
         answer:
-          "Toda entrega incluye un mes de soporte: si algo que escribimos se rompe, lo arreglamos. El mantenimiento continuo posterior está disponible como un contrato aparte.",
-      },
-      {
-        question: "¿Desde dónde trabajan?",
-        answer:
-          "100% remoto, en inglés y español. Async primero, con solapamiento en tiempo real para las conversaciones que importan.",
+          "Durante el mes de soporte, si algo que escribimos falla, lo arreglamos. El mantenimiento posterior va en un contrato aparte.",
       },
       {
         question: "¿Hay un tamaño mínimo de proyecto?",
-        answer:
-          "No. Si el problema es real, merece una dosis precisa — algunos de los mejores proyectos empiezan pequeños.",
+        answer: "No. Un proyecto pequeño también tiene alcance por escrito y precio fijo.",
       },
     ],
   },
   contact: {
-    eyebrow: "Contacto",
-    headline: {
-      lead: "Cuéntanos dónde",
-      accent: "duele.",
-    },
-    subline:
-      "Describe el problema en un correo. Recibirás una respuesta con alcance definido — qué haríamos, cuánto tarda y cuánto cuesta. Sin llamada de ventas.",
-    cta: {
-      label: "Inicia tu proyecto",
-      href: "mailto:hello@veinshot.com",
+    headline: ["Cuéntanos", "dónde duele."],
+    lead: "Describe el problema en un correo. Te haremos unas preguntas y recibirás el alcance, el plazo y el precio fijo por escrito.",
+    action: {
+      label: "Escríbenos un correo",
+      href: "mailto:hello@veinshot.com?subject=Tengo%20un%20proyecto",
     },
   },
   notFound: {
-    eyebrow: "404",
-    headline: {
-      lead: "Línea",
-      accent: "plana.",
-    },
-    subline: "Esta página no existe — o no entró en el alcance.",
-    cta: {
-      label: "Volver a los vivos",
-      href: "/es",
-    },
+    headline: "Línea plana.",
+    lead: "Esta página no existe, o no entró en el alcance.",
+    action: { label: "Volver al inicio", href: "/es" },
   },
 };

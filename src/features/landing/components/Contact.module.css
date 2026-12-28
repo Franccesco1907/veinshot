@@ -1,0 +1,137 @@
+.section {
+  position: relative;
+  min-height: max(100svh, 640px, 42vw);
+  padding-block: clamp(70px, 7vw, 110px) clamp(60px, 6vw, 90px);
+  background: var(--color-wine);
+}
+
+.headline {
+  position: relative;
+  z-index: 2;
+  font-size: min(11.6vw, 20svh);
+  line-height: 0.8;
+}
+
+.headline span {
+  display: block;
+}
+
+.headline span:first-child {
+  padding-top: 0.1em;
+}
+
+.headline span + span {
+  margin-top: 0.12em;
+}
+
+.text {
+  position: absolute;
+  bottom: clamp(60px, 6vw, 90px);
+  left: var(--gutter-left);
+  z-index: 2;
+  width: min(480px, 34vw);
+}
+
+.text p {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.email {
+  display: inline-block;
+  margin-top: 14px;
+  padding-top: 0.1em;
+  border-bottom: 4px solid var(--color-bone);
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4vw, 58px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.capsule {
+  position: absolute;
+  left: var(--wide-left);
+  top: var(--wide-top);
+  width: var(--wide-width);
+}
+
+.action {
+  position: absolute;
+  right: var(--gutter-right);
+  bottom: clamp(60px, 6vw, 90px);
+  z-index: 4;
+}
+
+.button {
+  min-height: 84px;
+  padding-inline: 48px;
+  font-size: 25px;
+}
+
+@media (max-width: 900px) {
+  .section {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-block: 84px 64px;
+  }
+
+  .headline {
+    font-size: min(19.6vw, 26svh);
+  }
+
+  .text {
+    position: relative;
+    inset: auto;
+    width: auto;
+    margin-top: 34px;
+  }
+
+  .text p {
+    font-size: 20px;
+  }
+
+  .email {
+    font-size: min(40px, 11.5vw);
+  }
+
+  .field {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 60px;
+  }
+
+  .capsule {
+    position: relative;
+    inset: auto;
+    width: min(var(--compact-width), 100%);
+  }
+
+  .action {
+    position: relative;
+    inset: auto;
+    margin-top: 46px;
+  }
+
+  .button {
+    display: flex;
+    width: 100%;
+    min-height: 72px;
+    padding-inline: 20px;
+    font-size: 21px;
+  }
+}

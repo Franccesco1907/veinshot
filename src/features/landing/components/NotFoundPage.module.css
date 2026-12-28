@@ -1,0 +1,46 @@
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--color-wine);
+}
+
+.content {
+  flex: 1;
+  padding-top: clamp(150px, 24svh, 260px);
+}
+
+.headline {
+  font-size: min(17vw, 34svh);
+}
+
+.lead {
+  max-width: 24em;
+  margin: 24px 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.pulse {
+  width: 100%;
+  height: clamp(90px, 20svh, 200px);
+  margin-block: 24px clamp(24px, 6svh, 64px);
+}
+
+/* No vein runs along the side here, so both gutters are equal. */
+@media (max-width: 900px) {
+  .root {
+    --gutter-left: 20px;
+    --gutter-right: 20px;
+  }
+}
+
+/* Low enough for both beats and the flat line to fit. */
+@media (max-width: 700px) {
+  .pulse {
+    height: 96px;
+  }
+}

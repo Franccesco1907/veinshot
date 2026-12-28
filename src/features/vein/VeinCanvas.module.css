@@ -1,0 +1,132 @@
+.root {
+  position: relative;
+  overflow-x: clip;
+}
+
+.layer {
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.back {
+  z-index: 1;
+}
+
+.front {
+  z-index: 5;
+}
+
+.body {
+  fill: var(--color-arterial);
+}
+
+.highlight {
+  fill: var(--color-petal);
+  fill-opacity: 0.5;
+}
+
+.grow {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 90;
+  stroke-dashoffset: var(--to);
+  animation: grow cubic-bezier(0.3, 0.6, 0.25, 1) both;
+}
+
+.gauge {
+  --vein-gauge: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gaugeTrack,
+.gaugeFill,
+.gaugeNode {
+  position: absolute;
+}
+
+.gaugeTrack {
+  border: 3px dashed var(--color-petal);
+  border-radius: 99px;
+}
+
+.gaugeFill {
+  border-radius: 99px;
+  background: var(--color-arterial);
+}
+
+.gaugeFill::after {
+  content: "";
+  position: absolute;
+  inset: 22% 8px auto;
+  height: 14%;
+  border-radius: 99px;
+  background: var(--color-petal);
+  opacity: 0.5;
+}
+
+.gauge[data-vertical="true"] .gaugeFill::after {
+  inset: 8px auto 8px 22%;
+  width: 14%;
+  height: auto;
+}
+
+.gaugeNode {
+  --size: 54px;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  border: 6px solid var(--color-bone);
+  border-radius: 50%;
+  background: var(--color-wine);
+}
+
+.gauge[data-vertical="true"] .gaugeNode {
+  --size: 40px;
+}
+
+.gaugeNode::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-arterial);
+}
+
+@keyframes grow {
+  from {
+    stroke-dashoffset: var(--from);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gaugeTrack {
+    clip-path: inset(0 0 0 calc(var(--vein-gauge) * 100%));
+  }
+
+  .gaugeFill {
+    clip-path: inset(0 calc((1 - var(--vein-gauge)) * 100%) 0 0);
+  }
+
+  .gauge[data-vertical="true"] .gaugeTrack {
+    clip-path: inset(calc(var(--vein-gauge) * 100%) 0 0 0);
+  }
+
+  .gauge[data-vertical="true"] .gaugeFill {
+    clip-path: inset(0 0 calc((1 - var(--vein-gauge)) * 100%) 0);
+  }
+
+  /* Each node lights up once the gauge passes it. */
+  .gaugeNode::after {
+    --lit: clamp(0, (var(--vein-gauge) - var(--at)) * 1000, 1);
+    opacity: var(--lit);
+    transform: scale(calc(0.3 + 0.7 * var(--lit)));
+    transition:
+      transform 0.4s var(--ease-out-strong),
+      opacity 0.25s var(--ease-out-strong);
+  }
+}

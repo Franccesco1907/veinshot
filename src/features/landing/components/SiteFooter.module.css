@@ -1,0 +1,43 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding-block: 44px 52px;
+  background: var(--color-ink);
+}
+
+.logo {
+  width: 190px;
+  height: auto;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin-inline: -10px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration: underline;
+  }
+}
+
+.tagline {
+  width: 100%;
+  font-size: 15px;
+  color: var(--color-petal);
+}

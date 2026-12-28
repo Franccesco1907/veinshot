@@ -1,21 +1,32 @@
 import type { LandingContent } from "../types";
-import { SyringeLogomark } from "./SyringeLogomark";
+import { Logo } from "./Logo";
+import styles from "./SiteFooter.module.css";
 
-export function SiteFooter({ brand }: { brand: LandingContent["brand"] }) {
+export function SiteFooter({
+  brand,
+  nav,
+  sectionBase = "",
+}: {
+  brand: LandingContent["brand"];
+  nav: LandingContent["nav"];
+  sectionBase?: string;
+}) {
+  const links = [
+    ...nav.items.map(({ label, href }) => ({ label, href: `${sectionBase}${href}` })),
+    brand.email,
+  ];
+
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-8">
-        <SyringeLogomark className="h-6 w-auto" ariaLabel={brand.logoAriaLabel} />
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-          © {new Date().getFullYear()} Veinshot
-        </p>
-        <a
-          href={brand.contact.href}
-          className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-arterial"
-        >
-          {brand.contact.label}
-        </a>
-      </div>
+    <footer className={`${styles.footer} gutters`}>
+      <Logo className={styles.logo} />
+      <nav className={styles.nav} aria-label={nav.footerLabel}>
+        {links.map(({ label, href }) => (
+          <a key={href} href={href} className={styles.link}>
+            {label}
+          </a>
+        ))}
+      </nav>
+      <p className={styles.tagline}>Veinshot. {brand.tagline}</p>
     </footer>
   );
 }

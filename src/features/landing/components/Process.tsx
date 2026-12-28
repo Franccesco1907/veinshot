@@ -1,38 +1,38 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
+import { TrunkAnchor } from "@/features/vein/VeinAnchor";
 
 import type { LandingContent } from "../types";
+import styles from "./Process.module.css";
+
+/** Left lane, measured from inside the section's gutter. */
+const LANE = "calc(var(--lane-left) - var(--gutter-left))";
 
 export function Process({ content }: { content: LandingContent["process"] }) {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <section className="mx-auto w-full max-w-5xl px-6 py-24">
-      <p className="font-mono text-xs uppercase tracking-[0.16em] text-arterial">
-        {content.eyebrow}
-      </p>
-      <h2 className="mt-4 max-w-[16ch] text-balance text-3xl font-extrabold tracking-tighter sm:text-5xl">
-        {content.headline.lead} <span className="text-arterial">{content.headline.accent}</span>
+    <section id="process" className={`${styles.section} gutters`} aria-labelledby="process-headline">
+      <h2 id="process-headline" className={`${styles.headline} display`}>
+        {content.headline}
       </h2>
-      <p className="mt-5 max-w-[52ch] text-pretty text-base text-muted">{content.subline}</p>
-      <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {content.steps.map((step, index) => (
-          <motion.li
-            key={step.number}
-            className="border-t-2 border-line pt-5"
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, transform: "translateY(12px)" }}
-            whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, transform: "translateY(0px)" }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.45, delay: index * 0.07, ease: [0.23, 1, 0.32, 1] }}
-          >
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-              {step.number} · {step.name}
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{step.description}</p>
-          </motion.li>
-        ))}
-      </ol>
+      <div className={styles.line}>
+        <TrunkAnchor wide={{ x: LANE, y: "-70px", angle: 90 }} />
+        <ol role="list" className={styles.steps}>
+          {content.steps.map(({ name, description }) => (
+            <li key={name}>
+              <TrunkAnchor
+                gauge
+                wide={{ x: "27px", y: "27px", angle: 0 }}
+                compact={{ x: LANE, y: "20px", angle: 90 }}
+              />
+              <h3 className={`${styles.name} display`}>{name}</h3>
+              <p className={styles.description}>{description}</p>
+            </li>
+          ))}
+        </ol>
+        <TrunkAnchor wide={{ x: "calc(100% + var(--gutter) / 2 - 90px)", y: "27px", angle: 0 }} />
+        <TrunkAnchor
+          wide={{ x: "calc(100% + var(--gutter) / 2)", y: "130px", angle: 90 }}
+          compact={{ x: LANE, y: "100%", angle: 90 }}
+        />
+      </div>
     </section>
   );
 }

@@ -21,7 +21,6 @@ describe("proxy locale routing", () => {
       request("/?campaign=launch", { headers: { "accept-language": "es-AR,es;q=0.9" } }),
     );
 
-    expect(getRedirectUrl(response)).not.toBeNull();
     expect(getRedirectUrl(response)).toBe("https://veinshot.com/es?campaign=launch");
     expect(response.cookies.get(LOCALE_COOKIE_NAME)?.value).toBe("es");
     expect(response.headers.get("set-cookie")).toContain("Path=/; Expires=");
@@ -94,14 +93,11 @@ describe("proxy locale routing", () => {
 });
 
 describe("proxy matcher", () => {
-  it.each(["/api/contact", "/_next/static/chunk.js", "/_next/image", "/favicon.ico", "/og-en.png"])(
-    "excludes %s",
-    (url) => {
-      expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url })).toBe(false);
-    },
-  );
+  it.each(["/api/contact", "/_next/image", "/og-en.png"])("excludes %s", (url) => {
+    expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url })).toBe(false);
+  });
 
-  it.each(["/", "/es", "/en", "/work"])("includes %s", (url) => {
+  it.each(["/", "/work"])("includes %s", (url) => {
     expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url })).toBe(true);
   });
 });

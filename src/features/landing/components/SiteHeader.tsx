@@ -1,56 +1,74 @@
 import Link from "next/link";
 
-import type { LandingContent, Locale } from "../types";
-import { SyringeLogomark } from "./SyringeLogomark";
+import { TrunkAnchor } from "@/features/vein/VeinAnchor";
 
-const localeLinks: { locale: Locale; label: string; href: string }[] = [
-  { locale: "en", label: "EN", href: "/en" },
-  { locale: "es", label: "ES", href: "/es" },
+import type { LandingContent, Locale } from "../types";
+import { ButtonLink } from "./ButtonLink";
+import { Logo } from "./Logo";
+import styles from "./SiteHeader.module.css";
+
+const localeLinks: { locale: Locale; label: string; name: string; href: string }[] = [
+  { locale: "en", label: "EN", name: "English", href: "/en" },
+  { locale: "es", label: "ES", name: "Español", href: "/es" },
 ];
+
+export function homeHref(locale: Locale): string {
+  return locale === "en" ? "/" : `/${locale}`;
+}
 
 export function SiteHeader({
   locale,
   brand,
+  nav,
+  cta,
+  sectionBase = "",
 }: {
   locale: Locale;
   brand: LandingContent["brand"];
+  nav: LandingContent["nav"];
+  cta: LandingContent["cta"];
+  /** Path of the page that holds the sections, when it is not this one. */
+  sectionBase?: string;
 }) {
   return (
-    <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-6">
-      <Link
-        href={locale === "en" ? "/" : "/es"}
-        className="flex items-center"
-        aria-label={brand.homeAriaLabel}
-      >
-        <SyringeLogomark className="h-8 w-auto" ariaLabel={brand.logoAriaLabel} />
+    <header className={`${styles.header} gutters`}>
+      <Link href={homeHref(locale)} className={styles.logo} aria-label={brand.homeLabel}>
+        <span className={styles.mark}>
+          <Logo />
+          <TrunkAnchor
+            wide={{ x: "99.8%", y: "37%", angle: 0 }}
+            compact={{ x: "99.8%", y: "37%", angle: 70 }}
+          />
+        </span>
       </Link>
-      <div className="flex items-center gap-6">
-        <nav className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em]">
-          {localeLinks.map((link, index) => (
-            <span key={link.locale} className="flex items-center gap-2">
-              {index > 0 && <span className="text-line">/</span>}
-              <Link
-                href={link.href}
-                prefetch={false}
-                aria-current={locale === link.locale ? "page" : undefined}
-                className={
-                  locale === link.locale
-                    ? "text-foreground transition-colors"
-                    : "text-muted transition-colors hover:text-arterial"
-                }
-              >
-                {link.label}
-              </Link>
-            </span>
-          ))}
-        </nav>
-        <a
-          href={brand.contact.href}
-          className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-arterial sm:block"
-        >
-          {brand.contact.label}
-        </a>
-      </div>
+      <nav className={styles.nav} aria-label={nav.label}>
+        {nav.items.map(({ label, href }) => (
+          <a key={href} href={`${sectionBase}${href}`} className={styles.link}>
+            {label}
+          </a>
+        ))}
+      </nav>
+      <nav className={styles.locales} aria-label={nav.localeLabel}>
+        {localeLinks.map((link) => (
+          // A document load, not a client navigation: the router can answer from its
+          // cache, and then the proxy would not store the chosen language.
+          <a
+            key={link.locale}
+            href={link.href}
+            hrefLang={link.locale}
+            lang={link.locale}
+            aria-label={`${link.label}, ${link.name}`}
+            aria-current={locale === link.locale ? "true" : undefined}
+            className={styles.link}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      <ButtonLink
+        link={{ ...cta, href: `${sectionBase}${cta.href}` }}
+        className={styles.cta}
+      />
     </header>
   );
 }

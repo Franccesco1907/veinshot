@@ -1,17 +1,31 @@
 # Veinshot
 
-Bilingual software-studio landing page built with Next.js 16, React 19, Tailwind CSS 4 and Motion. English uses the root URL; Spanish uses /es.
+Site of Veinshot, a software consultancy: [veinshot.com](https://veinshot.com). English at `/`, Spanish at `/es`.
 
-## Develop and verify
+## Run it
 
-Use Node.js 20.9+ and npm:
-
-```sh
-npm ci
+```bash
+npm install
 npm run dev
-npm run verify
 ```
 
-Open http://localhost:3000. The verification script runs type checking, ESLint, Vitest and the production build; the build fetches Geist fonts. Use `npm start` after a successful build.
+Open [localhost:3000](http://localhost:3000).
 
-Routes live in `src/app/[lang]`, locale negotiation in `src/proxy.ts`, copy in `src/features/landing/content`, and design tokens in `src/app/globals.css`. See [AGENTS.md](AGENTS.md) for brand and implementation constraints.
+## Check it
+
+```bash
+npm run verify   # typecheck, lint, tests and build
+```
+
+## Change it
+
+| To change | Edit |
+| --- | --- |
+| Copy, projects and their order | `src/features/landing/content/es.ts` and `en.ts` |
+| A section | `src/features/landing/components/<Section>.tsx` and its `.module.css` |
+| The path of the vein | the anchors of each section |
+| Colours and gutters | `src/app/globals.css` |
+| Fonts | `src/app/[lang]/layout.tsx` |
+| The logo | `src/features/landing/components/Logo.tsx` and `src/app/icon.svg` |
+
+[AGENTS.md](AGENTS.md) explains the architecture, the vein and the art direction.

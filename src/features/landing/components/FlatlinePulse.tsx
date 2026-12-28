@@ -1,21 +1,20 @@
+/** Two heartbeats, and then the vein goes flat. */
 export function FlatlinePulse({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 800 60" className={className} aria-hidden="true">
-      {/* two heartbeats, then flatline */}
+    <svg
+      viewBox="0 0 1440 200"
+      preserveAspectRatio="xMinYMid slice"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    >
       <path
-        d="M 0 30 H 120 h 10 l 8 -18 l 12 32 l 8 -14 h 10 H 300 h 10 l 8 -12 l 12 22 l 8 -10 h 10 H 800"
-        fill="none"
-        className="stroke-venous"
-        strokeWidth={2}
-        strokeLinecap="round"
-        opacity={0.5}
-      />
-      <path
-        d="M 440 30 H 800"
+        d="M-20 110H150L190 36L250 164L285 110H430L470 36L530 164L565 110H1460"
         fill="none"
         className="stroke-arterial"
-        strokeWidth={2}
+        strokeWidth="26"
         strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
