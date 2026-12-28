@@ -1,146 +1,115 @@
 @import "tailwindcss";
 
 /*
- * Veinshot brand palette — "arterial/venous" system.
- * Arterial crimson is the single bold accent; venous blue stays quiet
- * in lines and diagrams. Neutrals carry a cold, clinical blue-green bias.
- * Stage tokens are for dark "lab screen" panels that stay dark in both
- * themes, so stage colors are fixed rather than theme-aware.
+ * Veinshot brand tokens. Five flat colours and no theme switch: the page is a
+ * poster, so it looks the same in light and dark mode.
  */
-:root {
-  --background: #f4f7f6;
-  --foreground: #14202a;
-  --muted: #5a6b76;
-  --line: #d9e1e3;
-  /* #d11d44 (not the brand's #e0224a): the extra darkness buys WCAG AA
-     contrast for 12px arterial text on the light background (4.9:1). */
-  --arterial: #d11d44;
-  --arterial-soft: rgba(209, 29, 68, 0.09);
-  --venous: #3a5a8c;
-  --stage: #0b0f14;
-  --stage-line: #26333e;
-  --stage-dim: #3d4f5e;
-  --stage-dot: #1c2731;
-  --stage-foreground: #e8edf0;
-  --stage-muted: #6b7d89;
-  --stage-pulse: #ff3d63;
+@theme static {
+  --color-*: initial;
+  --color-arterial: #d3143c;
+  --color-arterial-deep: #b30f32;
+  --color-wine: #42071b;
+  --color-petal: #ffc4cf;
+  --color-bone: #fff7f3;
+  --color-ink: #1c0209;
+
+  --font-sans: var(--font-sofia-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-display:
+    var(--font-sofia-sans-extra-condensed), "Arial Narrow", "Helvetica Neue Condensed", Impact,
+    sans-serif;
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-arterial: var(--arterial);
-  --color-arterial-soft: var(--arterial-soft);
-  --color-venous: var(--venous);
-  --color-stage: var(--stage);
-  --color-stage-line: var(--stage-line);
-  --color-stage-dim: var(--stage-dim);
-  --color-stage-dot: var(--stage-dot);
-  --color-stage-foreground: var(--stage-foreground);
-  --color-stage-muted: var(--stage-muted);
-  --color-stage-pulse: var(--stage-pulse);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0c1013;
-    --foreground: #dee7ec;
-    --muted: #8fa1ac;
-    --line: #243039;
-    --arterial: #ff3d63;
-    --arterial-soft: rgba(255, 61, 99, 0.12);
-    --venous: #6c8fc9;
+    color-scheme: only light;
+
+    /* Page gutters. The vein travels inside them, so both sides are measured. */
+    --gutter: clamp(24px, 6vw, 92px);
+    --gutter-left: var(--gutter);
+    --gutter-right: var(--gutter);
+    --lane-left: calc(var(--gutter) / 2);
+    --lane-right: calc(100% - var(--gutter) / 2);
+    --vein-thickness: 30;
+
+    /* Focus ring colour, overridden by the light surfaces. */
+    --focus: var(--color-bone);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* One visible, branded keyboard-focus ring everywhere. */
-:focus-visible {
-  outline: 2px solid var(--arterial);
-  outline-offset: 3px;
-}
-
-::selection {
-  background: var(--arterial);
-  color: #ffffff;
-}
-
-/* Dark lab-screen panel with a subtle dot grid, same in both themes. */
-.stage-grid {
-  background-color: var(--stage);
-  background-image: radial-gradient(circle, var(--stage-dot) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-/* Page-load rise, gated so reduced-motion users get static content. */
-@media (prefers-reduced-motion: no-preference) {
-  .animate-rise {
-    animation: rise 0.6s var(--ease-out-strong) both;
-  }
-}
-
-/* Logomark micro-interaction: the plunger presses in and the dose compresses.
-   Plays once on load; on pointer devices it also responds to hover. */
-@media (prefers-reduced-motion: no-preference) {
-  .logomark-plunger {
-    transition: transform 0.2s var(--ease-out-strong);
-    animation: plunge 0.7s var(--ease-out-strong) 0.5s;
-  }
-  .logomark-dose {
-    transform-box: fill-box;
-    transform-origin: 100% 50%;
-    transition: transform 0.2s var(--ease-out-strong);
-    animation: dose-squeeze 0.7s var(--ease-out-strong) 0.5s;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    a:hover .logomark-plunger {
-      transform: translateX(5px);
-    }
-    a:hover .logomark-dose {
-      transform: scaleX(0.88);
+  @media (max-width: 1100px) {
+    :root {
+      --vein-thickness: 24;
     }
   }
+
+  @media (max-width: 900px) {
+    :root {
+      --gutter-left: 64px;
+      --gutter-right: 24px;
+      --lane-left: 32px;
+      --lane-right: calc(100% - 30px);
+      --vein-thickness: 20;
+    }
+  }
+
+  @media (max-width: 700px) {
+    :root {
+      --gutter-left: 60px;
+      --gutter-right: 20px;
+      --lane-left: 28px;
+      --lane-right: calc(100% - 26px);
+      --vein-thickness: 16;
+    }
+  }
+
+  html {
+    background: var(--color-ink);
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font: 400 18px/1.5 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-petal);
+    color: var(--color-wine);
+  }
 }
 
-@keyframes plunge {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  40% {
-    transform: translateX(5px);
+/* Poster lettering: every headline on the page. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.82;
+
+  /* Here a headline takes the whole width: with wider spacing it breaks, not leaves the screen. */
+  @media (max-width: 900px) {
+    overflow-wrap: break-word;
   }
 }
 
-@keyframes dose-squeeze {
-  0%,
-  100% {
-    transform: scaleX(1);
-  }
-  40% {
-    transform: scaleX(0.88);
-  }
+/* Horizontal padding that keeps the text clear of the vein lanes. */
+@utility gutters {
+  padding-left: var(--gutter-left);
+  padding-right: var(--gutter-right);
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
   }
 }

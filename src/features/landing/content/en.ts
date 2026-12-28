@@ -2,169 +2,200 @@ import type { LandingContent } from "../types";
 
 export const en: LandingContent = {
   meta: {
-    title: "Veinshot — One dose. No filler.",
+    title: "Veinshot | Software consultancy",
     description:
-      "Veinshot is a software studio that ships solutions straight to the vein: precise scope, senior execution, zero bloat.",
+      "Veinshot is a software consultancy. You bring us a problem and we deliver a working solution, at a fixed price agreed in writing.",
     ogImage: "/og-en.png",
-    ogAlt: "Veinshot — software studio. One dose. No filler.",
+    ogAlt: "Veinshot, software consultancy. Straight to the point.",
   },
   brand: {
-    contact: {
+    homeLabel: "Veinshot, home",
+    tagline: "Software consultancy, 100% remote, in English and Spanish.",
+    email: {
       label: "hello@veinshot.com",
       href: "mailto:hello@veinshot.com",
     },
-    homeAriaLabel: "Veinshot home",
-    logoAriaLabel: "Veinshot: the wordmark inside a syringe barrel",
   },
+  nav: {
+    label: "Main",
+    footerLabel: "Footer",
+    localeLabel: "Language",
+    skipLabel: "Skip to content",
+    items: [
+      { label: "Solutions", href: "#solutions" },
+      { label: "Work", href: "#work" },
+      { label: "Process", href: "#process" },
+      { label: "Questions", href: "#questions" },
+    ],
+  },
+  cta: { label: "Start a project", href: "#contact" },
   hero: {
-    eyebrow: "Software studio",
-    headline: {
-      lead: "One dose.",
-      accent: "No filler.",
-    },
-    subline:
-      "Veinshot builds software that goes straight to the vein: precise scope, senior execution, and nothing you didn't ask for.",
-    cta: {
-      label: "Start a project",
-      href: "mailto:hello@veinshot.com",
-    },
-    veinAriaLabel:
-      "A circuit-shaped vein carries tool icons into a wireframe product, lighting it up section by section",
+    headline: ["Straight", "to the", "point."],
+    lead: "Veinshot is a software consultancy. You bring us a problem and we deliver a working solution, at a fixed price agreed in writing.",
   },
-  services: {
-    eyebrow: "Services",
-    headline: {
-      lead: "Choose the",
-      accent: "treatment.",
-    },
-    subline:
-      "Every engagement is scoped like a prescription: a clear dose, a clear outcome, and nothing you didn't ask for.",
+  solutions: {
+    headline: "What hurts?",
+    lead: "Four problems we solve.",
     items: [
       {
-        tag: "Full build",
-        title: "Product engineering",
-        description:
-          "End-to-end design and build of web products, whatever the right stack turns out to be. Senior hands from architecture to deploy — no handoffs, no juniors learning on your dime.",
+        id: "mvp",
+        pain: "I have the idea, not the product",
+        offer: "An MVP in four to six weeks",
+        description: "One goal, a fixed scope and a date. You finish with a working product.",
       },
       {
-        tag: "Sprint",
-        title: "MVP in weeks",
+        id: "product",
+        pain: "I need the whole product built",
+        offer: "A web product, end to end",
         description:
-          "A fixed-scope shot: your idea shipped as a working product in four to six weeks. One goal, one deadline, zero scope creep.",
+          "We design and build your product, from architecture to deployment, with the stack the problem calls for.",
       },
       {
-        tag: "Integration",
-        title: "AI features that ship",
+        id: "ai",
+        pain: "My team does it all by hand",
+        offer: "AI inside your workflow",
         description:
-          "LLM-powered features wired into your existing product — agents, retrieval, automation. Pragmatic engineering over hype.",
+          "We connect language models to what you already use: agents, search over your data and automation.",
       },
       {
-        tag: "Diagnosis",
-        title: "Code audit & rescue",
+        id: "rescue",
+        pain: "Nobody dares touch the code",
+        offer: "Code audit and rescue",
         description:
-          "A clinical read of your codebase: architecture, performance, technical debt. You get the lab report and a treatment plan — and we can operate.",
+          "We review architecture, performance and technical debt. You get a report and a plan, and we can carry it out.",
       },
+    ],
+  },
+  work: {
+    headline: "Work",
+    lead: "Our own products and team projects, each with its current stage. The next one could be yours.",
+    projects: [
+      {
+        id: "tcaps",
+        name: "Tcaps",
+        description: "Turns photos and messages into a page to give as a present, with a link and a QR code.",
+        stage: "Live at tcaps.app",
+        href: "https://tcaps.app",
+        mediaAlt:
+          "A present made with Tcaps: a projector lights a screen with beach photos while the film strip runs",
+      },
+      {
+        id: "chatbot",
+        name: "Financial Chatbot",
+        description:
+          "Answers questions about NASDAQ companies and cites the annual report it draws on.",
+        stage: "In development, a team project at AnyoneAI",
+        mediaAlt:
+          "Illustration: a chatbot answer linked to the sentence of the annual report that backs it",
+      },
+      {
+        id: "visa",
+        name: "Visa Appointments",
+        description:
+          "Watches the calendar and moves your appointment to an earlier date that meets your conditions.",
+        stage: "In development, independent service",
+        mediaAlt: "Illustration: an appointment moves from June to April",
+      },
+      {
+        id: "novaris",
+        name: "Novaris News",
+        description:
+          "Web radio with two news bulletins a day, narrated by AI, with their sources.",
+        stage: "In development",
+        mediaAlt: "Illustration: two audio bulletins, at 8:00 and at 18:00",
+      },
+      {
+        id: "ruvia",
+        name: "Ruvia",
+        description:
+          "Motorcycle rides, with one app for the passenger and another for the driver.",
+        stage: "Prototype",
+        mediaAlt: "Illustration: a motorcycle follows the route of a trip on the map",
+      },
+    ],
+    yours: {
+      name: "Yours",
+      description: "Tell us what you need and we will send you scope, timeline and price.",
+    },
+    note: "The drawings represent projects in development or at prototype stage. Visa Appointments is an independent service, not affiliated with the U.S. government.",
+    film: { play: "Play video", pause: "Pause video" },
+    months: ["April", "June"],
+  },
+  agreement: {
+    figure: "100%",
+    claim: "of the code is yours",
+    detail:
+      "You keep the code and the documentation. Carry on with us, with your team or with another provider.",
+    terms: [
+      { headline: "1 price", description: "Fixed and in writing. You know it before we start." },
+      { headline: "Every week", description: "Working software you can try." },
+      { headline: "1 month", description: "Support included after delivery." },
     ],
   },
   process: {
-    eyebrow: "Process",
-    headline: {
-      lead: "From intake to",
-      accent: "discharge.",
-    },
-    subline:
-      "Four steps, no mystery. You know where you stand at every point of the treatment.",
+    headline: "Process",
     steps: [
       {
-        number: "01",
         name: "Intake",
         description:
-          "You describe the problem. We ask the uncomfortable questions early — goals, constraints, budget — so nothing surprises anyone later.",
+          "You tell us the problem. We ask about goals, constraints and budget before proposing anything.",
       },
       {
-        number: "02",
         name: "Prescription",
         description:
-          "You get a written scope: what we'll build, how long it takes, and what it costs. Fixed, not fuzzy. You approve before anything starts.",
+          "You get a written scope: what gets built, how long it takes and what it costs. We start when you approve it.",
       },
       {
-        number: "03",
         name: "Treatment",
-        description:
-          "We build in short cycles with working software every week. You see progress you can click, not status reports.",
+        description: "We work in short cycles. Every week you have working software you can try.",
       },
       {
-        number: "04",
         name: "Discharge",
-        description:
-          "You get the keys: code, docs, and a clean handoff. No lock-in, no retainer trap — and we're here if you need us again.",
+        description: "You get the code and the documentation. Your month of support starts here.",
       },
     ],
   },
-  faq: {
-    eyebrow: "FAQ",
-    headline: {
-      lead: "Straight",
-      accent: "answers.",
-    },
-    subline:
-      "The things prospects actually want to know, answered the way we'd answer them on a call.",
+  questions: {
+    headline: "Questions",
+    lead: "Franccesco Jaimes leads Veinshot and runs every project, from the first conversation to delivery. We work 100% remotely, in English and Spanish.",
     items: [
       {
         question: "How do you price projects?",
         answer:
-          "Fixed price, tied to a written scope — you know the cost before anything starts. We don't publish rates because no two treatments are the same: describe your problem and you'll get a number, not a range.",
+          "With a fixed price for a written scope. We don't publish rates because the cost depends on what has to be built. First we ask a few questions, then you get a single figure.",
       },
       {
-        question: "What if the scope changes mid-project?",
+        question: "What if the scope changes halfway through?",
         answer:
-          "The prescription is fixed: what we agreed is what we deliver, at the price we agreed. New ideas are welcome — they get scoped and priced as additions, never absorbed as silent creep. That discipline is what keeps deadlines honest.",
+          "What we agreed is delivered at the price we agreed. New ideas are scoped and priced separately.",
       },
       {
         question: "Do you work with existing teams?",
         answer:
-          "Both ways. We can own the build end to end, or plug senior hands into your team — your repo, your process, our execution.",
+          "Yes. We can own the whole build or join your team, in your repository and with your process.",
       },
       {
         question: "What happens after delivery?",
         answer:
-          "Every build ships with one month of included support: if something we wrote breaks, we fix it. Ongoing maintenance beyond that is available as a separate engagement.",
-      },
-      {
-        question: "Where do you work from?",
-        answer:
-          "100% remote, in English and Spanish. Async-first, with real-time overlap for the conversations that matter.",
+          "During the month of support, if something we wrote fails, we fix it. Maintenance after that goes in a separate contract.",
       },
       {
         question: "Is there a minimum project size?",
-        answer:
-          "No. If the problem is real, it deserves a precise dose — some of the best engagements start small.",
+        answer: "No. A small project also gets a written scope and a fixed price.",
       },
     ],
   },
   contact: {
-    eyebrow: "Contact",
-    headline: {
-      lead: "Tell us where",
-      accent: "it hurts.",
-    },
-    subline:
-      "Describe the problem in one email. You'll get a scoped answer — what we'd do, how long it takes, and what it costs. No sales call.",
-    cta: {
-      label: "Start a project",
-      href: "mailto:hello@veinshot.com",
+    headline: ["Tell us", "where it hurts."],
+    lead: "Describe the problem in an email. We'll ask a few questions, then send scope, timeline and a fixed price in writing.",
+    action: {
+      label: "Send us an email",
+      href: "mailto:hello@veinshot.com?subject=I%20have%20a%20project",
     },
   },
   notFound: {
-    eyebrow: "404",
-    headline: {
-      lead: "Flat",
-      accent: "line.",
-    },
-    subline: "This page doesn't exist — or it didn't make the scope.",
-    cta: {
-      label: "Back to the living",
-      href: "/",
-    },
+    headline: "Flatline.",
+    lead: "This page doesn't exist, or it was never in scope.",
+    action: { label: "Back to the home page", href: "/" },
   },
 };

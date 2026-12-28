@@ -1,0 +1,169 @@
+.hero {
+  position: relative;
+  min-height: max(100svh, 780px);
+  background: var(--color-wine);
+}
+
+.headline {
+  position: absolute;
+  left: var(--gutter-left);
+  top: max(160px, 17.5svh);
+  z-index: 3;
+  font-size: min(13.2vw, 21svh);
+  line-height: 0.8;
+}
+
+.headline span {
+  display: block;
+}
+
+.headline span:first-child {
+  padding-top: 0.09em;
+}
+
+.lead {
+  position: absolute;
+  left: var(--gutter-left);
+  bottom: max(5svh, 44px);
+  z-index: 3;
+  width: min(440px, 38vw);
+}
+
+.lead p {
+  margin-bottom: 24px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.capsule {
+  position: absolute;
+  left: var(--wide-left);
+  top: var(--wide-top);
+  width: var(--wide-width);
+}
+
+/* Shorter than the section: the lead and the button still fit in the first screen. */
+@media (min-width: 901px) and (max-height: 779px) {
+  .headline {
+    top: 138px;
+    font-size: min(11.6vw, 15svh);
+  }
+
+  .lead {
+    bottom: calc(780px - 100svh + 28px);
+    width: min(440px, 40vw);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0 56px 0 20px;
+  }
+
+  .headline {
+    position: relative;
+    inset: auto;
+    margin-top: 150px;
+    font-size: min(23vw, 26svh);
+  }
+
+  .lead {
+    position: relative;
+    inset: auto;
+    width: auto;
+    max-width: 520px;
+    margin-top: 30px;
+  }
+
+  .lead p {
+    margin-bottom: 18px;
+    font-size: 19px;
+  }
+
+  .field {
+    position: relative;
+    inset: auto;
+    height: clamp(560px, 150vw, 720px);
+    margin: 44px -56px 0 -20px;
+  }
+
+  .capsule {
+    left: var(--compact-left);
+    top: var(--compact-top);
+    width: var(--compact-width);
+  }
+
+  .wideOnly {
+    display: none;
+  }
+}
+
+/* A phone on its side. */
+@media (max-width: 900px) and (max-height: 480px) {
+  .headline {
+    margin-top: 104px;
+    font-size: 18svh;
+  }
+
+  .lead {
+    margin-top: 16px;
+  }
+}
+
+/* The capsules wait for the vein: closed while it is measured, then opened in turn. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .capsule {
+    animation: openFromLeft 0.5s var(--ease-out-strong) both;
+    animation-delay: var(--open-delay, 0s);
+  }
+
+  :global([data-vein-phase="pending"]) .capsule {
+    visibility: hidden;
+  }
+
+  :global([data-vein-phase="pending"]) .capsule,
+  :global([data-vein-phase="pending"]) .capsule * {
+    animation-play-state: paused;
+  }
+
+  /* Open for good: a change of layout must not close them again. */
+  :global([data-vein-phase="ready"]) .capsule {
+    animation: none;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-width: 900px) {
+  .capsule {
+    animation-name: openFromRight;
+  }
+}
+
+@keyframes openFromLeft {
+  from {
+    clip-path: inset(0 100% 0 0 round 999px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+}
+
+@keyframes openFromRight {
+  from {
+    clip-path: inset(0 0 0 100% round 999px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+}
