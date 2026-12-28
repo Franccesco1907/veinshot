@@ -61,7 +61,7 @@ The page looks the same in light and dark mode. The compact layout starts at 900
 4. Each project has a full-screen band with its own colour (`Work.module.css`; its drawing in `illustrations/projects.tsx` repeats it). All of them get the same space, and none is presented as the centre of the company.
 5. Order of the projects: the order in which they will be finished.
 6. Motion has a reason: the vein opens on load, a drawing plays when it is reached, the process fills with the scroll. `prefers-reduced-motion` shows everything still and complete.
-7. The logo is drawn in `SyringeLogomark.tsx` and `src/app/icon.svg` only. `public/og-*.png` (1200x630) shows the hero and has to be captured again when the hero or the logo changes.
+7. The logo is Veta: a block of ground, the vein of ore that crosses it, and a straight shaft that lands where the vein bends into a V. It is drawn in `Logo.tsx` and, simplified for 16 px, in `src/app/icon.svg`. No syringes: it is a vein of ore, not a blood vessel. `public/og-*.png` (1200x630) shows the hero and has to be captured again when the hero or the logo changes.
 
 ### Copy
 

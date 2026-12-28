@@ -4,8 +4,8 @@ import { TrunkAnchor } from "@/features/vein/VeinAnchor";
 
 import type { LandingContent, Locale } from "../types";
 import { ButtonLink } from "./ButtonLink";
+import { Logo } from "./Logo";
 import styles from "./SiteHeader.module.css";
-import { SyringeLogomark } from "./SyringeLogomark";
 
 const localeLinks: { locale: Locale; label: string; name: string; href: string }[] = [
   { locale: "en", label: "EN", name: "English", href: "/en" },
@@ -33,11 +33,13 @@ export function SiteHeader({
   return (
     <header className={`${styles.header} gutters`}>
       <Link href={homeHref(locale)} className={styles.logo} aria-label={brand.homeLabel}>
-        <SyringeLogomark />
-        <TrunkAnchor
-          wide={{ x: "97.7%", y: "50%", angle: 0 }}
-          compact={{ x: "97.7%", y: "50%", angle: 0 }}
-        />
+        <span className={styles.mark}>
+          <Logo />
+          <TrunkAnchor
+            wide={{ x: "99.8%", y: "37%", angle: 0 }}
+            compact={{ x: "99.8%", y: "37%", angle: 70 }}
+          />
+        </span>
       </Link>
       <nav className={styles.nav} aria-label={nav.label}>
         {nav.items.map(({ label, href }) => (

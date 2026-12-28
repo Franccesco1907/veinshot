@@ -48,7 +48,7 @@ describe("vein geometry", () => {
   it("grows the trunk to its full thickness and never beyond", () => {
     const width = trunkWidth(30);
 
-    expect(width(0)).toBeCloseTo(5.1);
+    expect(width(0)).toBeCloseTo(6);
     expect(width(120)).toBeGreaterThan(width(60));
     expect(width(240)).toBeCloseTo(30);
     expect(width(9000)).toBeCloseTo(30);

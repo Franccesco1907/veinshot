@@ -106,7 +106,7 @@ export function Hero({ content, cta }: { content: LandingContent["hero"]; cta: L
         <ButtonLink link={cta} />
       </div>
 
-      <TrunkAnchor compact={{ x: "46%", y: "118px", angle: 0 }} />
+      <TrunkAnchor compact={{ x: "58%", y: "108px", angle: 0 }} />
       <TrunkAnchor compact={{ x: lane, y: "190px", angle: 90 }} />
 
       <div className={styles.field} aria-hidden="true">

@@ -1,17 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
   <style>
-    .shot { fill: #42071b; }
+    .ground { fill: #42071b; }
     @media (prefers-color-scheme: dark) {
-      .shot { fill: #fff7f3; }
+      .ground { fill: #fff7f3; }
     }
   </style>
-  <defs>
-    <clipPath id="pill">
-      <rect x="2" y="9" width="28" height="14" rx="7" />
-    </clipPath>
-  </defs>
-  <g clip-path="url(#pill)">
-    <rect x="2" y="9" width="14" height="14" fill="#d3143c" />
-    <rect x="16" y="9" width="14" height="14" class="shot" />
-  </g>
+  <path class="ground" d="M0 0H7V6.4L0 .8ZM9 0H16V.8L9 6.4ZM0 8.2L6.1 13.08Q8 14.6 9.9 13.08L16 8.2V16H0Z" />
+  <path fill="#d3143c" d="M0 2.4L8 8.8L16 2.4V6.6L9.6 11.72Q8 13 6.4 11.72L0 6.6Z" />
 </svg>

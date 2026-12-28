@@ -1,6 +1,6 @@
 import type { LandingContent } from "../types";
+import { Logo } from "./Logo";
 import styles from "./SiteFooter.module.css";
-import { SyringeLogomark } from "./SyringeLogomark";
 
 export function SiteFooter({
   brand,
@@ -18,7 +18,7 @@ export function SiteFooter({
 
   return (
     <footer className={`${styles.footer} gutters`}>
-      <SyringeLogomark className={styles.logo} />
+      <Logo className={styles.logo} />
       <nav className={styles.nav} aria-label={nav.footerLabel}>
         {links.map(({ label, href }) => (
           <a key={href} href={href} className={styles.link}>

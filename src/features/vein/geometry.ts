@@ -167,7 +167,7 @@ const TRUNK_GROWTH = 240;
 /** The trunk leaves the logo thin and reaches its full thickness soon after. */
 export function trunkWidth(thickness: number) {
   return (distance: number) =>
-    thickness * (0.17 + 0.83 * smoothstep(distance / TRUNK_GROWTH));
+    thickness * (0.2 + 0.8 * smoothstep(distance / TRUNK_GROWTH));
 }
 
 export function branchWidth(start: number, end: number, length: number) {

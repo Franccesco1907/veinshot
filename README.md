@@ -27,6 +27,6 @@ npm run verify     # typecheck, lint, tests and build
 | The path of the vein | the anchors of each section |
 | Colours and gutters | `src/app/globals.css` |
 | Fonts | `src/app/[lang]/layout.tsx` |
-| The logo | `SyringeLogomark.tsx` and `src/app/icon.svg` |
+| The logo | `src/features/landing/components/Logo.tsx` and `src/app/icon.svg` |
 
 [AGENTS.md](AGENTS.md) explains the architecture, the vein and the art direction.

@@ -9,15 +9,20 @@
 }
 
 .logo {
-  position: relative;
   display: flex;
   flex: none;
   align-items: center;
-  width: 200px;
+  width: 228px;
   min-height: 44px;
 }
 
-.logo svg {
+/* Its box is the drawing, so the anchor of the vein can point at a letter. */
+.mark {
+  position: relative;
+  width: 100%;
+}
+
+.mark svg {
   width: 100%;
   height: auto;
 }
@@ -88,7 +93,7 @@
   }
 
   .logo {
-    width: 128px;
+    width: 132px;
   }
 }
 
